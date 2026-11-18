@@ -113,6 +113,7 @@
     openvpn
     python314Packages.pip
     net-tools
+    brightnessctl
     (import ./Packages/packettracer.nix { inherit pkgs lib; })
   ];
 
