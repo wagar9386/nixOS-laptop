@@ -69,7 +69,7 @@
     geany
     nudoku
     proton-vpn
-    winbox
+    winbox4
     arp-scan
     curseofwar
     dwarf-fortress
