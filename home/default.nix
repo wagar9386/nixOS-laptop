@@ -72,7 +72,6 @@
     winbox4
     arp-scan
     curseofwar
-    dwarf-fortress
     wineWow64Packages.stable
     supertuxkart
     postgresql
@@ -86,6 +85,7 @@
     gamescope
     twitter-bootstrap
     samba4Full
+    vlc
     (pkgs.writeShellScriptBin "deemix" ''
       nix run github:bambanah/deemix#webui &
       sleep 2
