@@ -37,6 +37,9 @@
     ];
   };
 
+  boot.kernelParams = [ "quiet" "splash" "loglevel=3" ];
+  boot.initrd.kernelModules = [ "amdgpu" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+
   programs.wireshark = {
     enable = true;
     dumpcap.enable = true;
