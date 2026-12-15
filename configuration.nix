@@ -37,15 +37,19 @@
     ];
   };
 
-  boot.kernelParams = [ "quiet" "splash" "loglevel=3" ];
-  boot.initrd.kernelModules = [ "amdgpu" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+  boot.consoleLogLevel = 0;
+  boot.initrd.kernelModules = [ "amdgpu" ];
 
-  programs.wireshark = {
-    enable = true;
-    dumpcap.enable = true;
-  };
-
-
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "loglevel=0"
+    "rd.udev.log_level=0"
+    "udev.log_priority=0"
+    "rd.systemd.show_status=false"
+    "systemd.show_status=false"
+    "plymouth.ignore-serial-consoles"
+  ];
   services.printing.enable = true;
 
   # Detect supported USB printers automatically.

@@ -1,18 +1,33 @@
 Window.SetBackgroundTopColor (0, 0, 0);
 Window.SetBackgroundBottomColor (0, 0, 0);
+
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
 for(i = 1; i <= 496; i++)
 {
-  image[i].image = Image("image-" + i + ".png");
+  raw_image = Image("image-" + i + ".png");
+  image[i].image = raw_image.Scale(screen_width, screen_height);
   image[i].sprite = Sprite(image[i].image);
   image[i].sprite.SetOpacity(0);
-  image[i].x = Window.GetX() + Window.GetWidth() / 2 - image[i].image.GetWidth() / 2;
-  image[i].y = Window.GetY() + Window.GetHeight() / 2 - image[i].image.GetHeight() / 2;
+  image[i].x = Window.GetX();
+  image[i].y = Window.GetY();
   image[i].sprite.SetPosition(image[i].x, image[i].y, 0);
 }
 
 index = 1;
+tick = 0;
+frame_hold = 3; # increase to 4 or 5 to slow the animation down further
+
 fun boot_callback()
 {
+  tick++;
+  if (tick < frame_hold)
+  {
+    return;
+  }
+  tick = 0;
+
   if(index >= 202 + 1)
   {
     index = 1;
