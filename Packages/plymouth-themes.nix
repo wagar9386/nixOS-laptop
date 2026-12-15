@@ -21,7 +21,7 @@ pkgs.stdenvNoCC.mkDerivation {
     find $out/share/plymouth/themes -name '*.plymouth' -exec \
       sed -i \
         -e "s@/usr/share/plymouth/themes@$out/share/plymouth/themes@g" \
-        -e "s@EVANGELION_UI_PATH@$out/share/plymouth/themes/evangelion-ui@g" \
+        -e "s@EVANGELION_UI_PATH@$out@g" \
         {} +
   '';
 }
