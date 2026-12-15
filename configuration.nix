@@ -29,6 +29,14 @@
 
   };
 
+  boot.plymouth = {
+    enable = true;
+    theme = "evangelion-ui";
+    themePackages = [
+      (import ./Packages/plymouth-themes.nix { inherit pkgs; })
+    ];
+  };
+
   programs.wireshark = {
     enable = true;
     dumpcap.enable = true;
