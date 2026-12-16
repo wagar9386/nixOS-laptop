@@ -1,53 +1,43 @@
-Window.SetBackgroundTopColor (0, 0, 0);
-Window.SetBackgroundBottomColor (0, 0, 0);
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
 
 screen_width = Window.GetWidth();
 screen_height = Window.GetHeight();
 
-for(i = 1; i <= 496; i++)
-{
-  raw_image = Image("image-" + i + ".png");
-  image[i].image = raw_image.Scale(screen_width, screen_height);
-  image[i].sprite = Sprite(image[i].image);
-  image[i].sprite.SetOpacity(0);
-  image[i].x = Window.GetX();
-  image[i].y = Window.GetY();
-  image[i].sprite.SetPosition(image[i].x, image[i].y, 0);
-}
-
+total_frames = 202;
+frame_hold = 2; # ticks per frame at 50 ticks/s: 1 = fastest, 3 = slowest
 index = 1;
 tick = 0;
-frame_hold = 3; # increase to 4 or 5 to slow the animation down further
+
+fun load_frame(n)
+{
+	raw_image = Image("image-" + n + ".png");
+	if (raw_image.GetWidth() == screen_width && raw_image.GetHeight() == screen_height)
+	{
+		return raw_image;
+	}
+	return raw_image.Scale(screen_width, screen_height);
+}
+
+sprite = Sprite(load_frame(1));
+sprite.SetPosition(Window.GetX(), Window.GetY(), 0);
 
 fun boot_callback()
 {
-  tick++;
-  if (tick < frame_hold)
-  {
-    return;
-  }
-  tick = 0;
+	tick++;
+	if (tick < frame_hold)
+	{
+		return;
+	}
+	tick = 0;
 
-  if(index >= 202 + 1)
-  {
-    index = 1;
-  }
-  else
-  {
-    for(i = 1; i <= 202; i++)
-    {
-      if(index != i)
-      {
-        image[i].sprite.SetOpacity(0);
-      }
-      else
-      {
-        image[i].sprite.SetOpacity(1);
-      }
-    }
-    index++;
-  }
+	index++;
+	if (index > total_frames)
+	{
+		index = 1;
+	}
+
+	sprite.SetImage(load_frame(index));
 }
 
 Plymouth.SetRefreshFunction(boot_callback);
-Plymouth.SetQuitFunction(boot_callback);

@@ -86,6 +86,7 @@
     twitter-bootstrap
     samba4Full
     vlc
+    armitage
     (pkgs.writeShellScriptBin "deemix" ''
       nix run github:bambanah/deemix#webui &
       sleep 2
