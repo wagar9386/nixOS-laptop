@@ -87,6 +87,7 @@
     samba4Full
     vlc
     armitage
+    htop
     (pkgs.writeShellScriptBin "deemix" ''
       nix run github:bambanah/deemix#webui &
       sleep 2
