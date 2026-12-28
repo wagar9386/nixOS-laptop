@@ -22,23 +22,23 @@
         SIMULATION_DISTANCE = "8";
         DIFFICULTY = "hard";
         MODE = "survival";
-        MOTD = "guiu indi"
-          };
-      };
-
-      playit = {
-        autoStart = false;
-        image = "ghcr.io/playit-cloud/playit-agent:2.1";
-        environmentFiles = [ "/var/lib/playit.env" ];
-        extraOptions = [ "--network=host" ];
+        MOTD = "guiu indi";
       };
     };
 
-    environment.shellAliases = {
-      mc-on = "sudo systemctl start docker-minecraft docker-playit";
-      mc-off = "sudo systemctl stop docker-playit docker-minecraft";
-      mc-log = "journalctl -fu docker-minecraft";
+    playit = {
+      autoStart = false;
+      image = "ghcr.io/playit-cloud/playit-agent:2.1";
+      environmentFiles = [ "/var/lib/playit.env" ];
+      extraOptions = [ "--network=host" ];
     };
+  };
 
-    networking.firewall.allowedTCPPorts = [ 25565 ];
-  }
+  environment.shellAliases = {
+    mc-on = "sudo systemctl start docker-minecraft docker-playit";
+    mc-off = "sudo systemctl stop docker-playit docker-minecraft";
+    mc-log = "journalctl -fu docker-minecraft";
+  };
+
+  networking.firewall.allowedTCPPorts = [ 25565 ];
+}
