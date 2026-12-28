@@ -14,25 +14,31 @@
         MODRINTH_MODPACK = "better-adventures-plus-plus";
         MODRINTH_VERSION = "1.3.0";
         VERSION = "1.21.11";
-        MEMORY = "4G";
-        WHITELIST = "Agar_15,Gallofa09,JABANNER";
+        MEMORY = "8G";
+        ONLINE_MODE = "FALSE";
+        ENABLE_WHITELIST = "TRUE";
         ENFORCE_WHITELIST = "TRUE";
+        VIEW_DISTANCE = "12";
+        SIMULATION_DISTANCE = "8";
+        DIFFICULTY = "hard";
+        MODE = "survival";
+        MOTD = "guiu indi"
+          };
+      };
+
+      playit = {
+        autoStart = false;
+        image = "ghcr.io/playit-cloud/playit-agent:2.1";
+        environmentFiles = [ "/var/lib/playit.env" ];
+        extraOptions = [ "--network=host" ];
       };
     };
 
-    playit = {
-      autoStart = false;
-      image = "ghcr.io/playit-cloud/playit-agent:2.1";
-      environmentFiles = [ "/var/lib/playit.env" ];
-      extraOptions = [ "--network=host" ];
+    environment.shellAliases = {
+      mc-on = "sudo systemctl start docker-minecraft docker-playit";
+      mc-off = "sudo systemctl stop docker-playit docker-minecraft";
+      mc-log = "journalctl -fu docker-minecraft";
     };
-  };
 
-  environment.shellAliases = {
-    mc-on = "sudo systemctl start podman-minecraft podman-playit";
-    mc-off = "sudo systemctl stop podman-playit podman-minecraft";
-    mc-log = "journalctl -fu podman-minecraft";
-  };
-
-  networking.firewall.allowedTCPPorts = [ 25565 ];
-}
+    networking.firewall.allowedTCPPorts = [ 25565 ];
+  }
