@@ -14,7 +14,7 @@
         MODRINTH_MODPACK = "better-adventures-plus-plus";
         MODRINTH_VERSION = "1.3.0";
         VERSION = "1.21.11";
-        MEMORY = "8G";
+        MEMORY = "10G";
         ONLINE_MODE = "FALSE";
         ENABLE_WHITELIST = "TRUE";
         ENFORCE_WHITELIST = "TRUE";
